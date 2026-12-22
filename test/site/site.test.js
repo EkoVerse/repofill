@@ -169,6 +169,13 @@ test('the demo on the front page updates while typing', async () => {
   await finish(page);
 });
 
+test('design and code files get a new address when they change', () => {
+  for (const page of ['index.html', 'make.html']) {
+    const html = readFileSync(path.join(dist, page), 'utf8');
+    assert.match(html, /href="style\.css\?v=[0-9a-f]{8}"/);
+    assert.match(html, /src="(app|make)\.js\?v=[0-9a-f]{8}"/);
+  }
+});
 test('the demo boxes never need a scrollbar', async () => {
   for (const width of [1280, 760, 375]) {
     const page = await open('/', { width });
