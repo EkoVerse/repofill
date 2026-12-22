@@ -201,6 +201,19 @@ test('set up a template: the settings file it writes is correct', async () => {
   assert.equal(wf.searchParams.get('value'), readFileSync(path.join(root, 'examples/website/.github/workflows/repofill.yml'), 'utf8'), 'website and examples use the same workflow');
   await finish(page);
 });
+test('set up a template: the result box fits small screens, even with a long name', async () => {
+  const slug = 'a-rather-long-account-name/a-very-long-template-name-that-goes-on-and-on';
+  const files = { [`${slug}/HEAD/.repofill.yml`]: example, [`${slug}/HEAD/.github/workflows/repofill.yml`]: 'x' };
+  for (const width of [1280, 780, 375]) {
+    const page = await open('/make.html', { files, width });
+    await page.getByLabel('Link of your template').fill(slug);
+    await page.locator('details summary').first().click();
+    await page.getByRole('button', { name: 'Check my template' }).click();
+    await page.getByText('Your template is ready').waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `too wide at ${width}`);
+    await finish(page);
+  }
+});
 test('set up a template: the check finds what is missing', async () => {
   const wf = 'aman/starter/HEAD/.github/workflows/repofill.yml';
   for (const [files, info, re] of [
