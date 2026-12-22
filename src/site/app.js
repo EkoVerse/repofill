@@ -245,7 +245,7 @@ function showForm({ config, template, repo }) {
     const last = h('p', {}, open ? `${open} ` : '', 'After about a minute, your finished project is at ', out(`https://github.com/${full}`, `github.com/${full}`), '.');
     if (repo) {
       next.replaceChildren(h('h2', {}, 'Last step'),
-        h('p', {}, 'GitHub opens in a new tab with your answers already written. Press the green ', h('b', {}, 'Create'), ' button there.'), send, last);
+        h('p', {}, 'GitHub opens in a new tab with your answers already written. Press the green ', h('b', {}, 'Create'), ' button there. If GitHub mentions a "Potential duplicate", you can ignore it.'), send, last);
     } else {
       const about = config.questions.find((q) => ['description', 'tagline', 'about'].includes(q.id));
       const make = out(newRepoUrl({ template, name: to.repo, owner: to.owner, description: about ? raw[about.id].replace(/\s+/g, ' ') : '', isPrivate: isPrivate.checked }), 'Make the project', 'button');
