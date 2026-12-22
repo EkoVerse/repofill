@@ -1,0 +1,32 @@
+template: EkoVerse/repofill-example-python
+title: Python script
+description: A small Python tool with tests, ready to grow.
+questions:
+  - id: project_name
+    label: What is your project called?
+    default: "{{ repo_name | title }}"
+  - id: description
+    label: What does it do?
+    help: One short sentence.
+    default: A small Python tool.
+  - id: author
+    label: Your name
+    default: "{{ repo_owner }}"
+  - id: license
+    label: Can other people use your code?
+    help: MIT lets everybody use it. Choose None to keep all rights.
+    options: [MIT, None]
+rename:
+  - from: src/my_tool
+    to: "src/{{ project_name | snake }}"
+delete:
+  - path: LICENSE
+    when: { license: None }
+# The template is real, working code. These words are swapped in every file.
+replace:
+  - find: my_tool
+    with: "{{ project_name | snake }}"
+  - find: my-tool
+    with: "{{ project_name | slug }}"
+  - find: My Tool
+    with: "{{ project_name }}"

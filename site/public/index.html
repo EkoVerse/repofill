@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repofill: GitHub templates that fill themselves in</title>
+<meta name="description" content="Start a GitHub project from a template and get your name, title and details in every file. A simple form, no command line.">
+<link rel="canonical" href="https://repofill.ekoverse.in/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Repofill: GitHub templates that fill themselves in">
+<meta property="og:description" content="Start a GitHub project from a template and get your name, title and details in every file. A simple form, no command line.">
+<meta property="og:url" content="https://repofill.ekoverse.in/">
+<meta property="og:image" content="https://repofill.ekoverse.in/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffe27a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Repofill</a>
+<nav aria-label="Main"><a href="make.html">Set up a template</a><a href="https://github.com/EkoVerse/repofill">GitHub</a></nav>
+</div></header>
+<main id="work" hidden></main>
+<main id="home">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Answer once. Every file fills itself in.</h1>
+<p class="lead">Start a GitHub project from a template without hunting for “your-name-here” in ten files. Nothing to install.</p>
+<form id="open-form" class="opener" novalidate>
+<label for="template-link">Have a template? Paste its link</label>
+<div class="row"><input id="template-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="github.com/name/template" aria-describedby="template-error"><button class="button">Open the form</button></div>
+<p class="error" id="template-error" role="alert"></p>
+<p class="help">No link? <a href="#try">Try one of ours</a>.</p>
+</form>
+</div>
+<div class="pad" role="group" aria-label="Live demo">
+<div class="slip write"><label for="demo-name">What is your project called?</label><input id="demo-name" value="Chai Timer" maxlength="28" autocomplete="off" spellcheck="false"></div>
+<div class="slip copy"><h2>README.md</h2><pre data-sheet="README.md"># {{ project_name }}
+
+Made by {{ author }}</pre></div>
+<div class="slip copy"><h2>package.json</h2><pre data-sheet="package.json">"name": "{{ project_name | slug }}",
+"author": "{{ author }}"</pre></div>
+<div class="slip copy"><h2>Folder and file names</h2><pre data-sheet="names.txt">src/{{ project_name | snake }}/main.py</pre></div>
+</div>
+</div></section>
+
+<section class="part"><div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li><h3>Fill in the form</h3><p>Open a template here and answer a few plain questions, like the project’s name and yours.</p></li>
+<li><h3>Press two green buttons</h3><p>GitHub opens with everything already typed. One button makes the project, the other sends your answers.</p></li>
+<li><h3>Open your project</h3><p>About a minute later every file, folder name and the README has your details. The setup files are gone.</p></li>
+</ol>
+</div></section>
+
+<section class="part" id="try"><div class="wrap">
+<h2>Try it with a free template</h2>
+<div class="tries">
+<div class="try"><h3>Simple website</h3><p>One clean page for you or your business, in the color you pick.</p><a class="button" href="#t=EkoVerse/repofill-example-website">Make a website</a></div>
+<div class="try"><h3>Python script</h3><p>A small tool with tests. Even the code folder gets your project’s name.</p><a class="button" href="#t=EkoVerse/repofill-example-python">Make a Python script</a></div>
+<div class="try"><h3>Node project</h3><p>A tiny web server with tests. Add a Dockerfile or leave it out.</p><a class="button" href="#t=EkoVerse/repofill-example-node">Make a Node project</a></div>
+</div>
+</div></section>
+
+<section class="part"><div class="wrap split">
+<div>
+<h2>Got your own template?</h2>
+<p style="margin-top:20px">Add two small files and it can fill itself in too. You choose the questions, the suggested answers, and which files get renamed.</p>
+<p>People can start here or press GitHub’s own “Use this template” button. Both work.</p>
+<a class="button" href="make.html">Set up a template</a>
+</div>
+<div class="file"><h3>.repofill.yml</h3><pre tabindex="0" role="region" aria-label="Example settings file">questions:
+  - id: project_name
+    label: What is your project called?
+  - id: license
+    options: [MIT, None]
+
+rename:
+  - from: src/my_app
+    to: "src/{{ project_name | snake }}"</pre></div>
+</div></section>
+
+<section class="part"><div class="wrap">
+<h2>How it compares</h2>
+<div class="table" tabindex="0" role="region" aria-label="Comparison table"><table>
+<thead><tr><td></td><th class="us" scope="col">Repofill</th><th scope="col">GitHub alone</th><th scope="col">Cookiecutter</th><th scope="col">Copier</th></tr></thead>
+<tbody>
+<tr><th scope="row">Install something first</th><td class="us">No</td><td>No</td><td>Yes, with Python</td><td>Yes, with Python and Git</td></tr>
+<tr><th scope="row">Where you answer</th><td class="us">A web form</td><td>Nowhere</td><td>Command line</td><td>Command line</td></tr>
+<tr><th scope="row">Fills in files and names</th><td class="us">Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Works with “Use this template”</th><td class="us">Yes</td><td>Yes</td><td>Not by itself</td><td>Not by itself</td></tr>
+<tr><th scope="row">Updates old projects when the template changes</th><td class="us">No</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Loops and logic inside files</th><td class="us">No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="part"><div class="wrap split">
+<h2>What it is allowed to do</h2>
+<dl class="facts">
+<div><dt>This website: nothing</dt><dd>It never asks you to sign in to GitHub and has no server that stores answers. They go from your browser straight to GitHub.</dd></div>
+<div><dt>Inside your new project: two things</dt><dd>It can save files, and it can write messages in the Issues tab. It cannot see your other projects.</dd></div>
+<div><dt>Afterwards: gone</dt><dd>It removes itself when it finishes. Only people who can change your project can send answers.</dd></div>
+</dl>
+</div></section>
+
+<section class="part"><div class="wrap">
+<h2>Questions</h2>
+<details><summary>Is it free?</summary><p>Yes, and the code is open for everybody (MIT license). It runs on GitHub Actions, which GitHub gives free for public projects. Private projects use about one or two minutes from your free monthly allowance.</p></details>
+<details><summary>Can other people see my answers?</summary><p>Your answers are kept in a closed message in your project’s Issues tab. In a public project anybody can read it, just like the files. In a private project only you and your team can.</p></details>
+<details><summary>I pressed “Use this template” on GitHub. Now what?</summary><p>Wait about a minute and open the Issues tab of your new project. There is a message with a link to the form.</p></details>
+<details><summary>What if I make a mistake?</summary><p>If an answer is missing or wrong, nothing is changed and a message tells you what to fix. If you only want another name, delete the new project and start again.</p></details>
+<details><summary>Is anything not filled in?</summary><p>Images and other non-text files are never touched. GitHub also does not let Actions change files in the .github/workflows folder, so Repofill tells you if one of those needs a change by hand.</p></details>
+<details><summary>Will quotes and symbols break my files?</summary><p>No. Repofill knows how each kind of file works, so a description like The “best” app &amp; more stays safe in JSON, HTML, Python and other common formats.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Made by Aman Choudhary, <a href="https://ekoverse.in">Ekoverse</a></p><a href="https://github.com/EkoVerse/repofill">Source code</a><a href="https://github.com/EkoVerse/repofill/issues">Report a problem</a></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

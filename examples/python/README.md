@@ -1,0 +1,30 @@
+<!-- repofill:remove-start -->
+# Python script template
+
+A small, tested Python project that sets itself up with [Repofill](https://repofill.ekoverse.in).
+
+**[➡️ Make my project](https://repofill.ekoverse.in/#t=EkoVerse/repofill-example-python)**
+
+Everything below this line is the README your own project will get.
+
+---
+<!-- repofill:remove-end -->
+
+# My Tool
+
+{{ description }}
+
+## Run it
+
+```
+pip install .
+my-tool
+```
+
+## Test it
+
+```
+python -m unittest discover tests
+```
+
+Made by {{ author }}. License: {{ license }}.

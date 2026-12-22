@@ -1,0 +1,16 @@
+# Fills in this project once, then removes itself.
+name: Repofill
+on:
+  push:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+permissions:
+  contents: write # save the filled-in files
+  issues: write # write the message with the form
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: EkoVerse/repofill@v1

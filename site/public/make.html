@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up a template with Repofill</title>
+<meta name="description" content="Make your GitHub template ask questions and fill itself in. Two small files, no command line.">
+<link rel="canonical" href="https://repofill.ekoverse.in/make.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Set up a template with Repofill">
+<meta property="og:description" content="Make your GitHub template ask questions and fill itself in. Two small files, no command line.">
+<meta property="og:url" content="https://repofill.ekoverse.in/make.html">
+<meta property="og:image" content="https://repofill.ekoverse.in/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffe27a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Repofill</a>
+<nav aria-label="Main"><a href="make.html">Set up a template</a><a href="https://github.com/EkoVerse/repofill">GitHub</a></nav>
+</div></header>
+<main>
+<div class="pagehead"><div class="wrap"><h1>Set up a template</h1><p>Make your GitHub template fill itself in. It takes about five minutes.</p></div></div>
+<div class="wrap maker">
+<section><h2>1. Your template</h2>
+<div class="field"><label for="own-link">Link of your template</label><input id="own-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="github.com/name/template"></div>
+<div class="field"><label for="own-title">What should the form be called? <span class="optional">(optional)</span></label><input id="own-title" autocomplete="off" placeholder="Simple website"></div>
+</section>
+<section><h2>2. Your questions</h2>
+<p>People will see these in a form. The placeholder name is what you write in your files.</p>
+<div id="questions"></div>
+<p class="row"><button type="button" class="button quiet" id="add-question">Add a question</button><button type="button" class="button quiet" id="add-license">Add a license question</button></p>
+</section>
+<section><h2>3. Put placeholders in your files</h2>
+<p>Write these anywhere in your files, or in file names. Each one is swapped for the answer.</p>
+<ul class="marks" id="marks"></ul>
+<p>Need it in another style? Add one of these words: <code>{{ project_name | slug }}</code> gives my-cool-app, <code>snake</code> gives my_cool_app, <code>pascal</code> gives MyCoolApp, <code>camel</code> gives myCoolApp and <code>upper</code> gives MY COOL APP.</p>
+<p>Always there without asking: <code>{{ repo_name }}</code>, <code>{{ repo_owner }}</code>, <code>{{ repo_url }}</code>, <code>{{ year }}</code> and <code>{{ date }}</code>.</p>
+<h3>Swap ordinary words</h3>
+<p>Keep your template working as real code, and swap its name when somebody uses it.</p>
+<div id="replace"></div><button type="button" class="plain" id="add-replace">Add a word</button>
+<h3>Rename files and folders</h3>
+<div id="rename"></div><button type="button" class="plain" id="add-rename">Add a file or folder</button>
+</section>
+<section><h2>4. Add two files to your template</h2>
+<ul id="yaml-problems"></ul>
+<div id="add-links"></div>
+<details><summary>See the settings file (.repofill.yml)</summary><div class="file"><pre id="yaml" tabindex="0"></pre></div><button type="button" class="plain" id="copy-yaml">Copy</button></details>
+<details><summary>See the Repofill file (.github/workflows/repofill.yml)</summary><div class="file"><pre id="workflow" tabindex="0"></pre></div><button type="button" class="plain" id="copy-workflow">Copy</button></details>
+<p class="help" style="margin-top:16px">There is more you can do, like deleting files based on an answer. See the <a href="https://github.com/EkoVerse/repofill/blob/main/docs/config.md">full list of settings</a>.</p>
+</section>
+<section><h2>5. Check it and share it</h2>
+<p>This looks at your template on GitHub and tells you if something is missing.</p>
+<p><button type="button" class="button" id="check">Check my template</button></p>
+<div id="check-result" aria-live="polite"></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><p>Made by Aman Choudhary, <a href="https://ekoverse.in">Ekoverse</a></p><a href="https://github.com/EkoVerse/repofill">Source code</a><a href="https://github.com/EkoVerse/repofill/issues">Report a problem</a></div></footer>
+<script type="module" src="make.js"></script>
+</body>
+</html>

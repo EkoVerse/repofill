@@ -1,0 +1,34 @@
+template: EkoVerse/repofill-example-node
+title: Node project
+description: A tiny Node.js web server with tests and no dependencies.
+questions:
+  - id: project_name
+    label: What is your project called?
+    default: "{{ repo_name | title }}"
+  - id: description
+    label: What does it do?
+    default: A small web server.
+  - id: author
+    label: Your name
+    default: "{{ repo_owner }}"
+  - id: port
+    label: Which port should it use?
+    help: Not sure? Keep 3000.
+    default: "3000"
+  - id: docker
+    label: Add a Dockerfile?
+    help: Only needed if you use Docker.
+    type: yesno
+    default: no
+  - id: license
+    label: Can other people use your code?
+    help: MIT lets everybody use it. Choose None to keep all rights.
+    options: [MIT, None]
+delete:
+  - path: Dockerfile
+    when: { docker: no }
+  - path: LICENSE
+    when: { license: None }
+replace:
+  - find: my-node-app
+    with: "{{ project_name | slug }}"

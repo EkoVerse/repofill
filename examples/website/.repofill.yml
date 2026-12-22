@@ -1,0 +1,40 @@
+template: EkoVerse/repofill-example-website
+title: Simple website
+description: A clean one-page website for you or your business.
+questions:
+  - id: site_name
+    label: What is your website called?
+    default: "{{ repo_name | title }}"
+  - id: tagline
+    label: One line about it
+    help: Shown in big text at the top.
+    default: Something good is coming.
+  - id: about
+    label: Tell visitors more
+    type: long
+    default: We are just getting started. Come back soon.
+  - id: author
+    label: Your name or company
+    default: "{{ repo_owner }}"
+  - id: email
+    label: Contact email
+    help: Shown on the page. Leave empty for no contact button.
+    required: false
+  - id: color
+    label: Main color
+    options: [blue, green, orange, pink]
+rename:
+  - from: themes/blue.css
+    to: theme.css
+    when: { color: blue }
+  - from: themes/green.css
+    to: theme.css
+    when: { color: green }
+  - from: themes/orange.css
+    to: theme.css
+    when: { color: orange }
+  - from: themes/pink.css
+    to: theme.css
+    when: { color: pink }
+delete:
+  - themes

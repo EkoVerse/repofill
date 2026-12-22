@@ -1,0 +1,22 @@
+name: Repofill
+description: GitHub templates that fill themselves in. Asks for the project name, author and more, then updates every file.
+author: Aman Choudhary (Ekoverse)
+branding:
+  icon: edit-3
+  color: green
+inputs:
+  token:
+    description: Used to save the files and write the message. The normal one is fine.
+    default: ${{ github.token }}
+  site-url:
+    description: The website with the form. Change it only if you host your own copy.
+    default: ''
+  wait-seconds:
+    description: How long to wait for answers from the website before posting a message in the new project.
+    default: '40'
+outputs:
+  status:
+    description: What happened, for example done, waiting, template-ok or answers-invalid.
+runs:
+  using: node24
+  main: dist/index.js

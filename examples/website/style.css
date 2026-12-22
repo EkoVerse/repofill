@@ -1,0 +1,11 @@
+/* {{ site_name }} */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 18px/1.6 system-ui, sans-serif; color: #1a1a1a; background: var(--soft); }
+header, footer { padding: 24px clamp(20px, 6vw, 80px); }
+header { color: var(--main); font-size: 20px; }
+main { flex: 1; padding: 8vh clamp(20px, 6vw, 80px); max-width: 900px; }
+h1 { font-size: clamp(36px, 7vw, 72px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 24px; }
+.about { max-width: 60ch; white-space: pre-line; }
+.button { display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 8px; background: var(--main); color: #fff; text-decoration: none; }
+.button:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }
+footer { font-size: 15px; }
