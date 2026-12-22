@@ -1,9 +1,9 @@
 <!-- repofill:remove-start -->
 # Python script template
 
-A small, tested Python project that sets itself up with [Repofill](https://repofill.ekoverse.in).
+A small, tested Python project that sets itself up with [Repofill](https://ekoverse.github.io/repofill).
 
-**[➡️ Make my project](https://repofill.ekoverse.in/#t=EkoVerse/repofill-example-python)**
+**[➡️ Make my project](https://ekoverse.github.io/repofill/#t=EkoVerse/repofill-example-python)**
 
 **Already made your project from this template?** Open its **Issues** tab. A message with the form is waiting there after about a minute.
 

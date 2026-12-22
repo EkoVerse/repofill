@@ -1,9 +1,9 @@
 <!-- repofill:remove-start -->
 # Simple website template
 
-A one-page website that sets itself up with [Repofill](https://repofill.ekoverse.in). No coding tools needed.
+A one-page website that sets itself up with [Repofill](https://ekoverse.github.io/repofill). No coding tools needed.
 
-**[➡️ Make my website](https://repofill.ekoverse.in/#t=EkoVerse/repofill-example-website)**
+**[➡️ Make my website](https://ekoverse.github.io/repofill/#t=EkoVerse/repofill-example-website)**
 
 **Already made your project from this template?** Open its **Issues** tab. A message with the form is waiting there after about a minute.
 

@@ -1,6 +1,6 @@
 # All settings of `.repofill.yml`
 
-Put this file in the main folder of your template. Prefer clicking? The [set-up page](https://repofill.ekoverse.in/make.html) writes it for you.
+Put this file in the main folder of your template. Prefer clicking? The [set-up page](https://ekoverse.github.io/repofill/make.html) writes it for you.
 
 ```yaml
 template: your-name/your-template   # so Repofill knows which project is the template

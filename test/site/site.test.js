@@ -26,13 +26,15 @@ const findBrowser = () => {
 before(async () => {
   execFileSync(process.execPath, ['scripts/build.js'], { cwd: root });
   server = http.createServer((q, r) => {
-    const p = path.join(dist, q.url.split('?')[0] === '/' ? 'index.html' : q.url.split('?')[0]);
+    const url = q.url.split('?')[0];
+    if (!url.startsWith('/repofill/')) return r.writeHead(404).end(); // GitHub hosts it in this folder
+    const p = path.join(dist, url === '/repofill/' ? 'index.html' : url.slice(9));
     if (!existsSync(p)) return r.writeHead(404).end();
     r.writeHead(200, { 'content-type': TYPES[p.split('.').pop()] || 'text/plain', 'content-security-policy': csp });
     r.end(readFileSync(p));
   });
   await new Promise((ok) => server.listen(0, ok));
-  base = `http://localhost:${server.address().port}`;
+  base = `http://localhost:${server.address().port}/repofill`;
   browser = await chromium.launch({ executablePath: findBrowser() });
 });
 after(async () => { await browser?.close(); server?.close(); });

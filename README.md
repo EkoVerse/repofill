@@ -4,7 +4,7 @@
 
 **GitHub templates that fill themselves in. No command line.**
 
-[Website](https://repofill.ekoverse.in) · [Set up your template](https://repofill.ekoverse.in/make.html) · [All settings](docs/config.md)
+[Website](https://ekoverse.github.io/repofill) · [Set up your template](https://ekoverse.github.io/repofill/make.html) · [All settings](docs/config.md)
 
 ![Typing a project name fills in the README, package.json and folder names](docs/images/demo.gif)
 
@@ -18,13 +18,13 @@ Repofill asks a few questions in a simple form and does all of that for you.
 
 | Template | |
 | --- | --- |
-| [Simple website](https://github.com/EkoVerse/repofill-example-website) | [![Make my project](site/public/button.svg)](https://repofill.ekoverse.in/#t=EkoVerse/repofill-example-website) |
-| [Python script](https://github.com/EkoVerse/repofill-example-python) | [![Make my project](site/public/button.svg)](https://repofill.ekoverse.in/#t=EkoVerse/repofill-example-python) |
-| [Node project](https://github.com/EkoVerse/repofill-example-node) | [![Make my project](site/public/button.svg)](https://repofill.ekoverse.in/#t=EkoVerse/repofill-example-node) |
+| [Simple website](https://github.com/EkoVerse/repofill-example-website) | [![Make my project](site/public/button.svg)](https://ekoverse.github.io/repofill/#t=EkoVerse/repofill-example-website) |
+| [Python script](https://github.com/EkoVerse/repofill-example-python) | [![Make my project](site/public/button.svg)](https://ekoverse.github.io/repofill/#t=EkoVerse/repofill-example-python) |
+| [Node project](https://github.com/EkoVerse/repofill-example-node) | [![Make my project](site/public/button.svg)](https://ekoverse.github.io/repofill/#t=EkoVerse/repofill-example-node) |
 
 ## Quick start for template authors
 
-The [set-up page](https://repofill.ekoverse.in/make.html) does steps 1 and 2 with buttons.
+The [set-up page](https://ekoverse.github.io/repofill/make.html) does steps 1 and 2 with buttons.
 
 **1. Add `.repofill.yml` to your template**
 
@@ -62,7 +62,7 @@ jobs:
       - uses: EkoVerse/repofill@v1
 ```
 
-**3. Tick "Template repository"** in your repository's **Settings**, and share your link: `https://repofill.ekoverse.in/#t=your-name/your-template`
+**3. Tick "Template repository"** in your repository's **Settings**, and share your link: `https://ekoverse.github.io/repofill/#t=your-name/your-template`
 
 ## What happens for your users
 

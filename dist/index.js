@@ -8176,7 +8176,7 @@ async function pack(text) {
 }
 
 // src/site-url.js
-var SITE_URL = "https://repofill.ekoverse.in";
+var SITE_URL = "https://ekoverse.github.io/repofill";
 
 // src/action/git.js
 var import_node_child_process = require("node:child_process");

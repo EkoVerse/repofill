@@ -1,9 +1,9 @@
 <!-- repofill:remove-start -->
 # Node project template
 
-A tiny web server that sets itself up with [Repofill](https://repofill.ekoverse.in).
+A tiny web server that sets itself up with [Repofill](https://ekoverse.github.io/repofill).
 
-**[➡️ Make my project](https://repofill.ekoverse.in/#t=EkoVerse/repofill-example-node)**
+**[➡️ Make my project](https://ekoverse.github.io/repofill/#t=EkoVerse/repofill-example-node)**
 
 **Already made your project from this template?** Open its **Issues** tab. A message with the form is waiting there after about a minute.
 
