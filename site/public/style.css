@@ -75,7 +75,7 @@ textarea { resize: vertical; }
 .slip.write input:focus-visible { outline-offset: 2px; }
 .slip.copy { margin-top: -1.5px; }
 .slip.copy h2 { font: 700 16px/1.3 var(--text); letter-spacing: 0; margin-bottom: 8px; }
-.slip.copy pre { font-size: 15.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.slip.copy pre { overflow: visible; font-size: 15.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
 .slip.copy:nth-child(2) { background: var(--pink); margin-inline: 14px -14px; z-index: 2; }
 .slip.copy:nth-child(3) { background: var(--sky); margin-inline: 28px -28px; z-index: 1; }
 .slip.copy:nth-child(4) { background: var(--canary-soft); margin-inline: 42px -42px; }

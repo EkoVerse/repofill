@@ -169,6 +169,15 @@ test('the demo on the front page updates while typing', async () => {
   await finish(page);
 });
 
+test('the demo boxes never need a scrollbar', async () => {
+  for (const width of [1280, 760, 375]) {
+    const page = await open('/', { width });
+    await page.evaluate(() => document.fonts.ready);
+    assert.deepEqual(await page.locator('[data-sheet]').evaluateAll((all) => all.map((e) => getComputedStyle(e).overflowY)), ['visible', 'visible', 'visible']);
+    await finish(page);
+  }
+});
+
 test('set up a template: the settings file it writes is correct', async () => {
   const page = await open('/make.html');
   assert.match(await page.locator('#yaml-problems').textContent(), /Paste the link/);
