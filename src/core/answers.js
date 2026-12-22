@@ -61,7 +61,8 @@ export function resolveAnswers(config, raw, builtins) {
 
 export const ANSWERS_MARK = '<!-- repofill:answers -->';
 export const WELCOME_MARK = '<!-- repofill:welcome -->';
-export const ISSUE_TITLE = 'Repofill: set up my project';
+export const ISSUE_TITLE = 'My answers for Repofill';
+export const WELCOME_TITLE = '👋 One step left: open the form'; // different, so GitHub does not call the answers a duplicate
 
 /** The code block that holds the answers. */
 export function answersBlock(config, raw) {
@@ -77,7 +78,7 @@ export function answersBlock(config, raw) {
 }
 
 export function issueBody(config, raw) {
-  return `These are my answers. Repofill will read them and set up this project.\n\n${answersBlock(config, raw)}\n\nPress the green button below to start.\n`;
+  return `These are my answers. Repofill will read them and set up this project.\n\n${answersBlock(config, raw)}\n\nRepofill starts when you press the green Create button.\n`;
 }
 
 /** Returns the raw answers from an issue, or null when the issue is not ours. */

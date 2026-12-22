@@ -1,7 +1,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import {
-  ANSWERS_MARK, CONFIG_NAMES, ISSUE_TITLE, RepofillError, WELCOME_MARK, builtinValues, checkTemplate, isWorkflow,
+  ANSWERS_MARK, CONFIG_NAMES, RepofillError, WELCOME_MARK, WELCOME_TITLE, builtinValues, checkTemplate, isWorkflow,
   makePlan, pack, parseConfig, readAnswers, resolveAnswers,
 } from '../core/index.js';
 import { SITE_URL } from '../site-url.js';
@@ -106,7 +106,7 @@ export async function run({ env, fetch = globalThis.fetch, sleep = (ms) => new P
     }
     const formUrl = `${siteUrl}/#repo=${slug}&c=${await pack(configText)}`;
     try {
-      await github.createIssue(ISSUE_TITLE, say.welcome({ config, builtins, formUrl: formUrl.length < 8000 ? formUrl : `${siteUrl}/#repo=${slug}&t=${templateSlug}` }));
+      await github.createIssue(WELCOME_TITLE, say.welcome({ config, builtins, formUrl: formUrl.length < 8000 ? formUrl : `${siteUrl}/#repo=${slug}&t=${templateSlug}` }));
     } catch (e) {
       if (e.status === 403) return fail('no-permission', [plain(say.NO_WRITE)]);
       throw e;
@@ -152,7 +152,7 @@ export async function run({ env, fetch = globalThis.fetch, sleep = (ms) => new P
 async function postWelcomeOnce(github, log, body) {
   try {
     const open = await github.openIssues();
-    if (!open.some((x) => x.body?.includes(WELCOME_MARK) && x.user?.login === BOT)) await github.createIssue(ISSUE_TITLE, body);
+    if (!open.some((x) => x.body?.includes(WELCOME_MARK) && x.user?.login === BOT)) await github.createIssue('Repofill could not start', body);
   } catch (e) {
     log(`Could not open an issue: ${e.message}`);
   }

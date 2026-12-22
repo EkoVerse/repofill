@@ -7985,7 +7985,7 @@ function resolveAnswers(config, raw, builtins) {
 }
 var ANSWERS_MARK = "<!-- repofill:answers -->";
 var WELCOME_MARK = "<!-- repofill:welcome -->";
-var ISSUE_TITLE = "Repofill: set up my project";
+var WELCOME_TITLE = "\u{1F44B} One step left: open the form";
 function answersBlock(config, raw) {
   const lines = config.questions.map((q) => {
     const v = raw[q.id] ?? "";
@@ -8471,7 +8471,7 @@ ${failed({ problems: configError.problems, kind: "config", template: templateSlu
     }
     const formUrl = `${siteUrl}/#repo=${slug}&c=${await pack(configText)}`;
     try {
-      await github.createIssue(ISSUE_TITLE, welcome({ config, builtins, formUrl: formUrl.length < 8e3 ? formUrl : `${siteUrl}/#repo=${slug}&t=${templateSlug}` }));
+      await github.createIssue(WELCOME_TITLE, welcome({ config, builtins, formUrl: formUrl.length < 8e3 ? formUrl : `${siteUrl}/#repo=${slug}&t=${templateSlug}` }));
     } catch (e) {
       if (e.status === 403) return fail("no-permission", [plain(NO_WRITE)]);
       throw e;
@@ -8513,7 +8513,7 @@ ${failed({ problems: configError.problems, kind: "config", template: templateSlu
 async function postWelcomeOnce(github, log, body) {
   try {
     const open = await github.openIssues();
-    if (!open.some((x) => x.body?.includes(WELCOME_MARK) && x.user?.login === BOT2)) await github.createIssue(ISSUE_TITLE, body);
+    if (!open.some((x) => x.body?.includes(WELCOME_MARK) && x.user?.login === BOT2)) await github.createIssue("Repofill could not start", body);
   } catch (e) {
     log(`Could not open an issue: ${e.message}`);
   }

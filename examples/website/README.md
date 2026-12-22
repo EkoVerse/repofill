@@ -5,6 +5,8 @@ A one-page website that sets itself up with [Repofill](https://repofill.ekoverse
 
 **[➡️ Make my website](https://repofill.ekoverse.in/#t=EkoVerse/repofill-example-website)**
 
+**Already made your project from this template?** Open its **Issues** tab. A message with the form is waiting there after about a minute.
+
 Everything below this line is the README your own project will get.
 
 ---
