@@ -183,6 +183,11 @@ test('the demo boxes never need a scrollbar', async () => {
     await page.evaluate(() => document.fonts.ready);
     assert.deepEqual(await page.locator('[data-sheet]').evaluateAll((all) => all.map((e) => getComputedStyle(e).overflowY)), ['visible', 'visible', 'visible']);
     await finish(page);
+    for (const url of ['/', '/make.html']) {
+      const p = await open(url, { width });
+      assert.deepEqual(await p.locator('.swap pre').evaluateAll((all) => all.map((e) => getComputedStyle(e).overflowY)), ['visible', 'visible']);
+      await finish(p);
+    }
   }
 });
 
