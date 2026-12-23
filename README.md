@@ -2,7 +2,9 @@
 
 # Repofill
 
-**GitHub templates that fill themselves in. No command line.**
+**Copy a template on GitHub and get your own name and details in every file. No command line.**
+
+It makes new projects from templates. It does not change a project you already have.
 
 [Website](https://ekoverse.github.io/repofill) · [Set up your template](https://ekoverse.github.io/repofill/make.html) · [All settings](docs/config.md)
 
@@ -24,7 +26,7 @@ Repofill asks a few questions in a simple form and does all of that for you.
 
 ## Quick start for template authors
 
-The [set-up page](https://ekoverse.github.io/repofill/make.html) does steps 1 and 2 with buttons.
+The [set-up page](https://ekoverse.github.io/repofill/make.html) does steps 1 and 2 with buttons. Type your project's name as it is written today, and it swaps that name in every copy.
 
 **1. Add `.repofill.yml` to your template**
 

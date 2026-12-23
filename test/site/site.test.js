@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { pack, parseConfig, readAnswers } from '../../src/core/index.js';
+import { builtinValues, makePlan, pack, parseConfig, readAnswers } from '../../src/core/index.js';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const dist = path.join(root, 'site/dist');
@@ -40,18 +40,18 @@ before(async () => {
 after(async () => { await browser?.close(); server?.close(); });
 
 /** files: what the pretend raw.githubusercontent.com has. */
-async function open(url, { files = { 'aman/starter/HEAD/.repofill.yml': example }, info = { is_template: true, default_branch: 'main' }, offline = false, width = 1280, bypassCSP = false } = {}) {
+async function open(url, { files = { 'aman/starter/HEAD/.repofill.yml': example }, info = { is_template: true, default_branch: 'main' }, offline = false, busy = false, width = 1280, bypassCSP = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 850 }, bypassCSP });
   const page = await context.newPage();
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(String(e)));
-  page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|ERR_/.test(m.text())) page.errors.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !/status of 40[34]|ERR_/.test(m.text())) page.errors.push(m.text()); });
   await page.route('https://raw.githubusercontent.com/**', (r) => {
     if (offline) return r.abort();
     const f = files[r.request().url().split('.com/')[1]];
     return f === undefined ? r.fulfill({ status: 404, body: '404', headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ body: f, headers: { 'access-control-allow-origin': '*' } });
   });
-  await page.route('https://api.github.com/**', (r) => (info ? r.fulfill({ json: info, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, json: {}, headers: { 'access-control-allow-origin': '*' } })));
+  await page.route('https://api.github.com/**', (r) => (busy ? r.fulfill({ status: 403, json: {}, headers: { 'access-control-allow-origin': '*' } }) : info ? r.fulfill({ json: info, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, json: {}, headers: { 'access-control-allow-origin': '*' } })));
   await page.goto(base + url);
   return page;
 }
@@ -115,7 +115,8 @@ test('the link from inside a new project opens the form without asking GitHub an
 });
 
 for (const [name, url, opts, re] of [
-  ['template without Repofill', '/#t=aman/plain', { files: {} }, /does not use Repofill yet/],
+  ['template without Repofill', '/#t=aman/plain', { files: {} }, /plain is a template, but it isn’t set up for Repofill/],
+  ['template without Repofill, GitHub too busy to say more', '/#t=aman/plain', { files: {}, busy: true }, /plain isn’t set up for Repofill/],
   ['template that does not exist', '/#t=aman/nope', { files: {}, info: null }, /was not found/],
   ['no internet', '/#t=aman/starter', { offline: true }, /could not be reached/],
   ['template with a mistake in its settings', '/#t=aman/starter', { files: { 'aman/starter/HEAD/.repofill.yml': 'questions:\n  - id: A B\n' } }, /has a mistake/],
@@ -185,11 +186,32 @@ test('the demo boxes never need a scrollbar', async () => {
   }
 });
 
+test('a normal project gets a clear answer and something to try', async () => {
+  const page = await open('/', { files: { 'EkoVerse/repofill-example-website/HEAD/.repofill.yml': example }, info: { is_template: false } });
+  await page.getByLabel('Paste its link').fill('https://github.com/puneesh-here/IP_Project_test1');
+  await page.getByRole('button', { name: 'Open the form' }).click();
+  await page.getByRole('heading', { name: 'IP_Project_test1 is a normal project, not a template.' }).waitFor();
+  assert.match(await page.locator('.problem').textContent(), /can’t change a project that already exists/);
+  assert.equal(await page.locator('.problem .try .button').count(), 3);
+  assert.equal(await page.getByRole('link', { name: 'Set it up as a template' }).getAttribute('href'), 'make.html#t=puneesh-here/IP_Project_test1');
+  await page.getByRole('link', { name: 'Make a website' }).click();
+  await page.getByLabel('Your GitHub username').waitFor();
+  await page.getByRole('link', { name: 'Free templates' }).click();
+  await page.getByRole('heading', { name: 'Pick a free template' }).waitFor();
+  await page.waitForTimeout(100);
+  assert.ok(await page.locator('#try').evaluate((e) => Math.abs(e.getBoundingClientRect().top) < 200), 'scrolled to the templates');
+  await finish(page);
+});
+
 test('set up a template: the settings file it writes is correct', async () => {
   const page = await open('/make.html');
-  assert.match(await page.locator('#yaml-problems').textContent(), /Paste the link/);
+  assert.equal(await page.locator('#yaml-problems li').count(), 0, 'no red text before anything is typed');
+  assert.match(await page.locator('#add-links').textContent(), /Paste your link in step 1/);
   await page.getByLabel('Link of your template').fill('github.com/aman/starter');
-  await page.getByLabel('What should the form be called?').fill('My: "starter"');
+  await page.getByLabel('What it does').check();
+  await page.getByLabel('Their name').check();
+  await page.getByText('More options').click();
+  await page.getByLabel('Name of the form').fill('My: "starter"');
   await page.getByRole('button', { name: 'Add a license question' }).click();
   await page.getByRole('button', { name: 'Add a question' }).click();
   await page.keyboard.type('Favourite colour?');
@@ -208,13 +230,60 @@ test('set up a template: the settings file it writes is correct', async () => {
   assert.equal(wf.searchParams.get('value'), readFileSync(path.join(root, 'examples/website/.github/workflows/repofill.yml'), 'utf8'), 'website and examples use the same workflow');
   await finish(page);
 });
+test('set up a template: typing the names in use today is enough, no placeholders needed', async () => {
+  const page = await open('/make.html#t=aman/my-app');
+  await page.getByLabel('Your project’s name in the files today').fill('My App');
+  assert.match(await page.locator('#hint-project_name').textContent(), /My App, my-app, my_app and MyApp will turn into/);
+  await page.getByLabel('Their name').check();
+  await page.getByLabel('Your name in the files today').fill('Aman Choudhary');
+  const config = parseConfig((await linkOf(page, 'Add the settings file')).searchParams.get('value'));
+  const files = { 'README.md': '# My App\nBy Aman Choudhary. Run my-app or import my_app.', 'package.json': '{ "name": "my-app", "author": "Aman Choudhary" }', 'a.js': 'class MyApp {} // my-apple, MyApps' };
+  const plan = await makePlan({
+    config, values: { ...builtinValues({ owner: 'riya', repo: 'x' }), project_name: 'Photo Walk', author: 'Riya "R" Shah' },
+    files: Object.entries(files).map(([p, t]) => ({ path: p, kind: 'file', size: t.length, read: async () => new TextEncoder().encode(t) })),
+  });
+  assert.deepEqual(Object.fromEntries(plan.changes.map((c) => [c.to, c.content])), {
+    'README.md': '# Photo Walk\nBy Riya "R" Shah. Run photo-walk or import photo_walk.',
+    'package.json': '{ "name": "photo-walk", "author": "Riya \\"R\\" Shah" }',
+    'a.js': 'class PhotoWalk {} // my-apple, MyApps',
+  });
+  await finish(page);
+});
+test('set up a template: the last question cannot be removed, and mistakes are in plain words', async () => {
+  const page = await open('/make.html#t=aman/starter');
+  const first = page.getByRole('checkbox', { name: 'Project name' });
+  await first.click();
+  assert.equal(await first.isChecked(), true);
+  assert.equal(await page.getByText('Keep at least one').isVisible(), true);
+  await page.getByLabel('Their name').check();
+  await first.uncheck();
+  assert.equal(await page.getByText('Keep at least one').isVisible(), false);
+  await page.getByText('More options').click();
+  await page.getByRole('button', { name: 'Remove question 1' }).click();
+  assert.equal(await page.getByText('Keep at least one').isVisible(), true);
+  assert.equal(await page.getByRole('link', { name: 'Add the settings file' }).count(), 1);
+  const problems = () => page.locator('#yaml-problems').textContent();
+  await page.getByLabel('Your name in the files today').fill('Al');
+  assert.match(await problems(), /"Al" is too short/);
+  await first.check();
+  await page.getByLabel('Your name in the files today').fill('Chai');
+  await page.getByLabel('Your project’s name in the files today').fill('Chai');
+  assert.match(await problems(), /"Chai" is in two boxes/);
+  await page.getByLabel('Your project’s name in the files today').fill('');
+  await page.getByRole('button', { name: 'Add a question' }).click();
+  assert.match(await problems(), /One question is empty/);
+  await page.getByLabel('Link of your template').fill('hello');
+  await page.keyboard.press('Tab');
+  assert.match(await page.locator('#own-link-error').textContent(), /not a GitHub link/);
+  await finish(page);
+});
 test('set up a template: the result box fits small screens, even with a long name', async () => {
   const slug = 'a-rather-long-account-name/a-very-long-template-name-that-goes-on-and-on';
   const files = { [`${slug}/HEAD/.repofill.yml`]: example, [`${slug}/HEAD/.github/workflows/repofill.yml`]: 'x' };
   for (const width of [1280, 780, 375]) {
     const page = await open('/make.html', { files, width });
     await page.getByLabel('Link of your template').fill(slug);
-    await page.locator('details summary').first().click();
+    await page.getByText('See the settings file').click();
     await page.getByRole('button', { name: 'Check my template' }).click();
     await page.getByText('Your template is ready').waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `too wide at ${width}`);
@@ -224,7 +293,7 @@ test('set up a template: the result box fits small screens, even with a long nam
 test('set up a template: the check finds what is missing', async () => {
   const wf = 'aman/starter/HEAD/.github/workflows/repofill.yml';
   for (const [files, info, re] of [
-    [{}, {}, /does not use Repofill yet/],
+    [{}, {}, /Not ready yet.*settings file is not in aman\/starter/],
     [{ 'aman/starter/HEAD/.repofill.yml': example }, { is_template: false }, /Repofill file is missing.*not ticked/],
     [{ 'aman/starter/HEAD/.repofill.yml': example, [wf]: 'x' }, { is_template: true }, /ready.*#t=aman\/starter/],
   ]) {
@@ -243,6 +312,7 @@ for (const width of [1280, 375]) {
     for (const url of ['/', '/make.html', '/#t=aman/starter', '/#t=aman/plain']) {
       const page = await open(url, { width, bypassCSP: true });
       await page.waitForTimeout(400);
+      if (url === '/make.html') await page.getByText('More options').click();
       if (url.endsWith('starter')) {
         await page.getByLabel('Your GitHub username').fill('asha');
         await page.getByLabel('Short name').fill('x');

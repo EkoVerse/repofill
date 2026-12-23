@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Repofill: GitHub templates that fill themselves in</title>
-<meta name="description" content="Start a GitHub project from a template and get your name, title and details in every file. A simple form, no command line.">
+<meta name="description" content="Copy a starter project from GitHub and get your own name and details in every file. A simple form, nothing to install.">
 <link rel="canonical" href="https://ekoverse.github.io/repofill/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Repofill: GitHub templates that fill themselves in">
-<meta property="og:description" content="Start a GitHub project from a template and get your name, title and details in every file. A simple form, no command line.">
+<meta property="og:description" content="Copy a starter project from GitHub and get your own name and details in every file. A simple form, nothing to install.">
 <meta property="og:url" content="https://ekoverse.github.io/repofill/">
 <meta property="og:image" content="https://ekoverse.github.io/repofill/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,19 +22,20 @@
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Repofill</a>
-<nav aria-label="Main"><a href="make.html">Set up a template</a><a href="https://github.com/EkoVerse/repofill">GitHub</a></nav>
+<nav aria-label="Main"><a href="#try">Free templates</a><a href="make.html">For template owners</a><a href="https://github.com/EkoVerse/repofill">GitHub</a></nav>
 </div></header>
 <main id="work" hidden></main>
 <main id="home">
 <section class="hero"><div class="wrap">
 <div>
-<h1>Answer once. Every file fills itself in.</h1>
-<p class="lead">Start a GitHub project from a template without hunting for “your-name-here” in ten files. Nothing to install.</p>
+<h1>Copy a starter project with your name already in it.</h1>
+<p class="lead">Starter projects on GitHub are called templates. They come with someone else’s name in every file. Repofill asks you a few questions and puts your details in.</p>
+<p class="go"><a class="button" href="#try">Pick a free template</a></p>
+<p class="only">It makes new projects. It can’t change one you already have.</p>
 <form id="open-form" class="opener" novalidate>
-<label for="template-link">Have a template? Paste its link</label>
-<div class="row"><input id="template-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="github.com/name/template" aria-describedby="template-error"><button class="button">Open the form</button></div>
+<label for="template-link">Got a Repofill template from someone? Paste its link</label>
+<div class="row"><input id="template-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="github.com/name/template" aria-describedby="template-error"><button class="button quiet">Open the form</button></div>
 <p class="error" id="template-error" role="alert"></p>
-<p class="help">No link? <a href="#try">Try one of ours</a>.</p>
 </form>
 </div>
 <div class="pad" role="group" aria-label="Live demo">
@@ -48,17 +49,8 @@ Made by {{ author }}</pre></div>
 </div>
 </div></section>
 
-<section class="part"><div class="wrap">
-<h2>How it works</h2>
-<ol class="steps">
-<li><h3>Fill in the form</h3><p>Open a template here and answer a few plain questions, like the project’s name and yours.</p></li>
-<li><h3>Press two green buttons</h3><p>GitHub opens with everything already typed. One button makes the project, the other sends your answers.</p></li>
-<li><h3>Open your project</h3><p>About a minute later every file, folder name and the README has your details. The setup files are gone.</p></li>
-</ol>
-</div></section>
-
 <section class="part" id="try"><div class="wrap">
-<h2>Try it with a free template</h2>
+<h2>Pick a free template</h2>
 <div class="tries">
 <div class="try"><h3>Simple website</h3><p>One clean page for you or your business, in the color you pick.</p><a class="button" href="#t=EkoVerse/repofill-example-website">Make a website</a></div>
 <div class="try"><h3>Python script</h3><p>A small tool with tests. Even the code folder gets your project’s name.</p><a class="button" href="#t=EkoVerse/repofill-example-python">Make a Python script</a></div>
@@ -66,36 +58,46 @@ Made by {{ author }}</pre></div>
 </div>
 </div></section>
 
+<section class="part"><div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li><h3>Fill in the form</h3><p>Pick a template and answer a few plain questions, like the project’s name and yours. You need a free GitHub account.</p></li>
+<li><h3>Press two green buttons</h3><p>GitHub opens with everything already typed. One button makes the project, the other sends your answers.</p></li>
+<li><h3>Open your project</h3><p>About a minute later every file, folder name and the README has your details. The setup files are gone.</p></li>
+</ol>
+</div></section>
+
 <section class="part"><div class="wrap split">
 <div>
-<h2>Got your own template?</h2>
-<p style="margin-top:20px">Add two small files and it can fill itself in too. You choose the questions, the suggested answers, and which files get renamed.</p>
-<p>People can start here or press GitHub’s own “Use this template” button. Both work.</p>
-<a class="button" href="make.html">Set up a template</a>
+<h2>Do other people copy your project?</h2>
+<p style="margin-top:20px">Then every copy starts with your name in it, and each person has to find and change it by hand.</p>
+<p>Add two small files, and each copy asks for that person’s details instead. The set-up page writes both files for you.</p>
+<a class="button" href="make.html">Set up my template</a>
 </div>
-<div class="file"><h3>.repofill.yml</h3><pre tabindex="0" role="region" aria-label="Example settings file">questions:
-  - id: project_name
-    label: What is your project called?
-  - id: license
-    options: [MIT, None]
-
-rename:
-  - from: src/my_app
-    to: "src/{{ project_name | snake }}"</pre></div>
+<div class="swap" role="group" aria-label="Example">
+<div class="slip"><h3>Your template</h3><pre># Chai Timer
+Made by Aman</pre></div>
+<div class="slip"><h3>Riya’s copy</h3><pre># <mark>Photo Walk</mark>
+Made by <mark>Riya</mark></pre></div>
+</div>
 </div></section>
 
 <section class="part"><div class="wrap">
-<h2>How it compares</h2>
-<div class="table" tabindex="0" role="region" aria-label="Comparison table"><table>
-<thead><tr><td></td><th class="us" scope="col">Repofill</th><th scope="col">GitHub alone</th><th scope="col">Cookiecutter</th><th scope="col">Copier</th></tr></thead>
-<tbody>
-<tr><th scope="row">Install something first</th><td class="us">No</td><td>No</td><td>Yes, with Python</td><td>Yes, with Python and Git</td></tr>
-<tr><th scope="row">Where you answer</th><td class="us">A web form</td><td>Nowhere</td><td>Command line</td><td>Command line</td></tr>
-<tr><th scope="row">Fills in files and names</th><td class="us">Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row">Works with “Use this template”</th><td class="us">Yes</td><td>Yes</td><td>Not by itself</td><td>Not by itself</td></tr>
-<tr><th scope="row">Updates old projects when the template changes</th><td class="us">No</td><td>No</td><td>No</td><td>Yes</td></tr>
-<tr><th scope="row">Loops and logic inside files</th><td class="us">No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-</tbody></table></div>
+<h2>What it can and can’t do</h2>
+<div class="cans">
+<div><h3>It can</h3><ul>
+<li>Make a new project with your details in every file</li>
+<li>Rename files and folders to match your project</li>
+<li>Do it all in your browser, with nothing to install</li>
+<li>Work with GitHub’s own “Use this template” button</li>
+</ul></div>
+<div><h3>It can’t</h3><ul>
+<li>Change a project you already have</li>
+<li>Update your project later, when the template changes (a tool called Copier can)</li>
+<li>Fill in images, or files in the .github/workflows folder</li>
+<li>Run loops or logic inside files (Copier and Cookiecutter can)</li>
+</ul></div>
+</div>
 </div></section>
 
 <section class="part"><div class="wrap split">
@@ -109,6 +111,8 @@ rename:
 
 <section class="part"><div class="wrap">
 <h2>Questions</h2>
+<details><summary>Can’t an AI assistant do this for me?</summary><p>For one project of your own, yes. If an assistant can already edit your files, ask it. Repofill helps when many people copy the same template: everyone gets the same simple form, and nobody has to give a tool access to their account.</p></details>
+<details><summary>Can I use it on a project I already have?</summary><p>No. It fills in a new copy of a template, once. If other people copy your project, you can <a href="make.html">set it up as a template</a> for them.</p></details>
 <details><summary>Is it free?</summary><p>Yes, and the code is open for everybody (MIT license). It runs on GitHub Actions, which GitHub gives free for public projects. Private projects use about one or two minutes from your free monthly allowance.</p></details>
 <details><summary>Can other people see my answers?</summary><p>Your answers are kept in a closed message in your project’s Issues tab. In a public project anybody can read it, just like the files. In a private project only you and your team can.</p></details>
 <details><summary>I pressed “Use this template” on GitHub. Now what?</summary><p>Wait about a minute and open the Issues tab of your new project. There is a message with a link to the form.</p></details>

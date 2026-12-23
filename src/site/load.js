@@ -1,8 +1,9 @@
 import { CONFIG_NAMES, RepofillError, parseConfig } from '../core/index.js';
 
 export class Problem extends Error {
-  constructor(title, lines = []) {
+  constructor(title, lines = [], kind = '') {
     super(title);
+    this.kind = kind;
     this.lines = lines;
   }
 }
@@ -23,7 +24,13 @@ export async function loadTemplate({ owner, repo }) {
   if (info === null) {
     throw new Problem(`${owner}/${repo} was not found.`, ['Check the link for typing mistakes.', 'If the template is private, press "Use this template" on GitHub instead. A message with the form will appear in your new project.']);
   }
-  throw new Problem(`${owner}/${repo} does not use Repofill yet.`, ['Only templates with a .repofill.yml file can be filled in here.', 'Is this your own template? Open "Set up a template" at the top of this page.']);
+  if (info?.is_template) {
+    throw new Problem(`${repo} is a template, but it isn’t set up for Repofill.`, ['Its owner has to add two small files first. Until then, the form can’t open.'], 'not-set-up');
+  }
+  if (info) {
+    throw new Problem(`${repo} is a normal project, not a template.`, ['Repofill only makes new projects from templates. It can’t change a project that already exists, and nothing was changed.'], 'not-set-up');
+  }
+  throw new Problem(`${repo} isn’t set up for Repofill.`, ['Repofill only makes new projects from templates that were set up for it. It can’t change a project that already exists.'], 'not-set-up');
 }
 
 /** Public details of a repository. null = not found, undefined = could not check. */

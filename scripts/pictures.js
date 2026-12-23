@@ -9,7 +9,7 @@ import path from 'node:path';
 const dist = path.resolve('site/dist');
 const types = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2' };
 const server = http.createServer((q, r) => {
-  const p = q.url === '/' ? '/index.html' : q.url;
+  const p = q.url === '/' ? '/index.html' : q.url.split('?')[0];
   r.writeHead(200, { 'content-type': types[p.split('.').pop()] || 'text/plain' });
   r.end(readFileSync(dist + p));
 }).listen(0);
@@ -18,7 +18,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.goto(url);
-await page.addStyleTag({ content: '.top{display:none}.hero .wrap{width:1040px;padding-block:60px;align-items:center;min-height:630px}.opener{display:none}.hero .lead{margin-bottom:0}.hero .lead::after{content:"Repofill";display:block;margin-top:36px;font-weight:750;font-size:30px}' });
+await page.addStyleTag({ content: '.top{display:none}.hero .wrap{width:1040px;padding-block:60px;align-items:center;min-height:630px}.opener{display:none}.go,.only{display:none}.hero .lead{margin-bottom:0}.hero .lead::after{content:"Repofill";display:block;margin-top:36px;font-weight:750;font-size:30px}' });
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: 'site/public/social.png' });
 

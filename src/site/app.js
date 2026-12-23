@@ -60,6 +60,7 @@ async function route() {
   work.hidden = !isForm;
   if (!isForm) {
     document.title = HOME_TITLE;
+    if (location.hash === '#try') $('#try').scrollIntoView(); // it was hidden when the browser tried
     return;
   }
   scrollTo(0, 0);
@@ -85,16 +86,18 @@ async function route() {
   } catch (e) {
     if (id !== run) return;
     if (!(e instanceof Problem)) console.error(e);
-    showProblem(e instanceof Problem ? e : new Problem('Something went wrong on this page.', ['Reload the page and try again.']));
+    showProblem(e instanceof Problem ? e : new Problem('Something went wrong on this page.', ['Reload the page and try again.']), q.get('t'));
   }
 }
 
-function showProblem(p) {
+function showProblem(p, slug) {
   document.title = 'Repofill';
-  const box = h('section', { class: 'problem', tabindex: '-1' },
-    h('h1', {}, p.message),
-    h('ul', {}, p.lines.map((l) => h('li', {}, l))),
-    h('p', {}, h('a', { class: 'button', href: '#' }, 'Try another template')));
+  const lines = p.lines.length > 1 ? h('ul', {}, p.lines.map((l) => h('li', {}, l))) : h('p', {}, p.lines);
+  const box = h('section', { class: 'problem', tabindex: '-1' }, h('h1', {}, p.message), lines,
+    p.kind === 'not-set-up'
+      ? [h('h2', {}, 'Try one of these instead'), $('#try .tries').cloneNode(true),
+        h('p', { class: 'help' }, 'Is this yours, and do other people copy it? ', h('a', { href: `make.html#t=${slug}` }, 'Set it up as a template'), '.')]
+      : h('p', {}, h('a', { class: 'button', href: '#try' }, 'Pick a free template')));
   work.replaceChildren(box);
   box.focus();
 }
